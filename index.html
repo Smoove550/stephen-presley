@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Stephen Presley — Email Developer Portfolio</title>
-  <meta name="description" content="Portfolio of Stephen Presley — HTML Email & Landing Page Developer. Accessible, bulletproof code, dark-mode friendly, and mobile-first." />
+  <title>Stephen Presley — Email Developer</title>
+  <meta name="description" content="HTML Email & Landing Page Developer. Accessible, bulletproof code, dark-mode friendly, and mobile-first." />
   <meta name="theme-color" content="#0b0c10" />
   <style>
     :root{
@@ -22,6 +22,9 @@
       --card-brd: rgba(255,255,255,.06);
       --shadow: 0 24px 80px rgba(0,0,0,.55);
       --radius: 16px;
+      /* Font stacks */
+      --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Helvetica, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     }
     @media (prefers-color-scheme: light){
       :root{ --bg:#f7f8fb; --bg-elev:#ffffff; --ink:#10131a; --muted:#4b5563; --brand:#356cff; --brand-2:#6b5cff; --chip:#f2f5ff; --chip-brd:#dee6ff; --ring:#bcd1ff; --card-brd: rgba(0,0,0,.08); }
@@ -29,7 +32,7 @@
     *{ box-sizing: border-box; }
     html,body{ height:100%; }
     body{
-      margin:0; font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      margin:0; font-size: 16px; line-height:1.55; font-family: var(--font-sans);
       background:
         radial-gradient(1200px 600px at 85% -10%, rgba(110,168,254,.12), transparent 60%),
         radial-gradient(1000px 500px at -10% 10%, rgba(155,140,255,.14), transparent 50%),
@@ -44,8 +47,12 @@
     .container{ width:min(1200px, 100%); padding: 24px clamp(16px, 4vw, 32px); margin-inline:auto; }
     header{
       position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.2) blur(8px);
-      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      -webkit-backdrop-filter:saturate(1.2) blur(8px);
+      background: var(--bg); /* fallback */
       border-bottom:1px solid var(--card-brd);
+    }
+    @supports (background: color-mix(in srgb, white, black)){
+      header{ background: color-mix(in srgb, var(--bg) 84%, transparent); }
     }
     .nav{
       display:flex; align-items:center; gap:16px; justify-content:space-between;
@@ -124,6 +131,31 @@
     .pulse{ position:relative; }
     .pulse::after{ content:""; position:absolute; inset:-3px; border-radius:inherit; box-shadow:0 0 0 0 rgba(110,168,254,.5); animation:pulse 2.5s infinite; }
     @keyframes pulse{ 70%{ box-shadow:0 0 0 12px rgba(110,168,254,0); } 100%{ box-shadow:0 0 0 0 rgba(110,168,254,0); }}
+
+    /* Motion safety */
+    @media (prefers-reduced-motion: reduce){
+      *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    }
+
+    /* aspect-ratio fallback for very old browsers */
+    @supports not (aspect-ratio: 16/9){
+      .thumb{ position:relative; }
+      .thumb::before{ content:""; display:block; padding-top:62.5%; }
+      .thumb > img, .iframe-wrap iframe{ position:absolute; inset:0; width:100%; height:100%; }
+    }
+  /* Dialog polyfill (legacy) */
+    .dialog-backdrop{ position:fixed; inset:0; background:rgba(0,0,0,.55); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); z-index: 200; }
+    dialog.preview.fallback{ position: fixed; top:50%; left:50%; transform: translate(-50%,-50%); width:min(980px,92vw); max-height: min(78vh,1200px); display:none; }
+    dialog.preview.fallback[open]{ display:block; z-index:201; }
+
+    /* QA checklist */
+    .qa-grid{ display:grid; grid-template-columns: repeat(12,1fr); gap:16px; }
+    .check-card{ grid-column: span 12; background: linear-gradient(180deg, color-mix(in srgb, var(--bg-elev) 84%, transparent), var(--bg-elev)); border:1px solid var(--card-brd); border-radius: var(--radius); box-shadow: var(--shadow); padding:14px; }
+    @media (min-width: 640px){ .check-card{ grid-column: span 6; } }
+    @media (min-width: 980px){ .check-card{ grid-column: span 4; } }
+    .check-card h3{ margin:0 0 6px 0; font-size: clamp(15px, 2.6vw, 18px); }
+    .check-card ul{ margin:8px 0 0; padding-left: 18px; color: var(--muted); }
+    .check-card li + li{ margin-top:4px; }
   </style>
 </head>
 <body>
@@ -140,6 +172,7 @@
       </div>
       <div class="nav-actions">
         <a class="btn" href="#work">Work</a>
+        <a class="btn" href="#qa">QA Checklist</a>
         <a class="btn" href="#about">About</a>
         <a class="btn primary" href="#contact">Contact</a>
       </div>
@@ -186,6 +219,88 @@
   <section class="container" id="about">
     <div class="section-head"><h2>About Stephen</h2></div>
     <p class="sub" style="max-width:75ch">I specialize in <strong>production‑quality email HTML</strong> that withstands real‑world client quirks: Outlook (Windows), iOS/Android Gmail, Yahoo, dark‑mode auto‑inversion, and ESP content blocks. I ship semantic markup with table‑based structure where needed, <strong>retina‑safe images</strong>, bulletproof buttons, and <strong>thorough QA</strong>. On the web side, I craft landing pages that mirror the email’s visual language and convert.</p>
+  </section>
+
+  <!-- QA Checklist -->
+  <section class="container" id="qa">
+    <div class="section-head">
+      <h2>QA Checklist — Litmus / Email on Acid</h2>
+      <p>My standard cross‑client test plan before any send.</p>
+    </div>
+    <div class="qa-grid">
+      <article class="check-card">
+        <h3>Clients & Apps Coverage</h3>
+        <ul>
+          <li>Outlook Win: 2016/2019/2021/M365 (Word engine)</li>
+          <li>Apple Mail (macOS), iOS Mail (latest & N‑1)</li>
+          <li>Gmail App (iOS/Android) & Gmail Web</li>
+          <li>Yahoo! Mail, Outlook.com, Samsung Email</li>
+        </ul>
+      </article>
+      <article class="check-card">
+        <h3>Rendering & Layout</h3>
+        <ul>
+          <li>Hybrid/fluid structure, mobile-first stacking</li>
+          <li>Bulletproof buttons (VML for Outlook)</li>
+          <li>Retina images with explicit width/height</li>
+          <li>Backgrounds: VML fallbacks for hero/CTA</li>
+        </ul>
+      </article>
+      <article class="check-card">
+        <h3>Dark Mode</h3>
+        <ul>
+          <li>Explicit background colors on table cells</li>
+          <li>Logo variants for inverted backgrounds</li>
+          <li>Safe contrast & text color overrides</li>
+          <li>Gmail/Outlook auto‑inversion sanity check</li>
+        </ul>
+      </article>
+      <article class="check-card">
+        <h3>Accessibility</h3>
+        <ul>
+          <li>Semantic headings; language attribute set</li>
+          <li>Descriptive alt text & role attributes</li>
+          <li>Readable line‑length & target sizes</li>
+          <li>Meaningful link text (no “click here”)</li>
+        </ul>
+      </article>
+      <article class="check-card">
+        <h3>Performance & Assets</h3>
+        <ul>
+          <li>Image optimization & widths; no layout shift</li>
+          <li>Inline critical CSS; limit external calls</li>
+          <li>Weight budget ≤ ~125KB where feasible</li>
+          <li>Fallback fonts & safe system stacks</li>
+        </ul>
+      </article>
+      <article class="check-card">
+        <h3>Deliverability & Compliance</h3>
+        <ul>
+          <li>From/reply‑to, subject & preheader set</li>
+          <li>One‑click unsubscribe; physical address</li>
+          <li>Link tracking (UTM) & merge tags validated</li>
+          <li>Spam checks; no spammy keywords</li>
+        </ul>
+      </article>
+      <article class="check-card">
+        <h3>ESP Integration</h3>
+        <ul>
+          <li>Tokenized variables match ESP syntax</li>
+          <li>Modular sections mapped to content blocks</li>
+          <li>Conditional content & fallbacks verified</li>
+          <li>Audience & send settings dry‑run</li>
+        </ul>
+      </article>
+      <article class="check-card">
+        <h3>Reporting Artifacts</h3>
+        <ul>
+          <li>Litmus/Email on Acid test matrix screenshots</li>
+          <li>Issue log & fixes; versioned in repo</li>
+          <li>Final sign‑off checklist (PDF)</li>
+          <li><a class="btn" href="#" aria-label="Download QA checklist PDF">Download QA Checklist (PDF)</a></li>
+        </ul>
+      </article>
+    </div>
   </section>
 
   <!-- Contact -->
@@ -300,7 +415,7 @@
     function cardTemplate(item){
       return `
         <article class="card" data-type="${item.type}" data-title="${item.title.toLowerCase()} ${item.tags.join(' ').toLowerCase()}">
-          <div class="thumb"><img src="${item.thumb}" alt="${item.title} thumbnail"><span class="badge">${item.type}</span></div>
+          <div class="thumb"><img src="${item.thumb}" alt="${item.title} thumbnail" loading="lazy" decoding="async"><span class="badge">${item.type}</span></div>
           <div class="card-body">
             <h3 class="title">${item.title}</h3>
             <p class="muted">${item.desc}</p>
@@ -348,11 +463,34 @@
     // ---- Modal preview ----
     const preview = document.getElementById('preview');
     const iframe = document.getElementById('iframe');
-    const frameWrap = document.getElementById('frameWrap');
     const previewTitle = document.getElementById('previewTitle');
     const previewDesc = document.getElementById('previewDesc');
     const liveBtn = document.getElementById('liveBtn');
     const repoBtn = document.getElementById('repoBtn');
+
+    const supportsDialog = typeof HTMLDialogElement === 'function' && 'showModal' in HTMLDialogElement.prototype;
+
+    // Lightweight dialog polyfill for legacy browsers (Safari/older Chromium)
+    if(!supportsDialog){
+      preview.classList.add('fallback');
+      const backdrop = document.createElement('div');
+      backdrop.className = 'dialog-backdrop';
+
+      function openPolyfill(){
+        document.body.appendChild(backdrop);
+        preview.setAttribute('open','');
+        document.body.style.overflow = 'hidden';
+      }
+      function closePolyfill(){
+        iframe.src = 'about:blank';
+        preview.removeAttribute('open');
+        if(backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+        document.body.style.overflow = '';
+      }
+      preview.showModal = openPolyfill;
+      preview.close = closePolyfill;
+      backdrop.addEventListener('click', closePolyfill);
+    }
 
     function openPreview(id){
       const item = WORK.find(w=>w.id===id); if(!item) return;
@@ -360,9 +498,7 @@
       previewDesc.textContent = item.desc;
       liveBtn.href = item.live; repoBtn.href = item.repo;
       iframe.src = item.embed;
-      if(typeof preview.showModal === 'function'){ preview.showModal(); }
-      else { preview.setAttribute('open',''); }
-      // focus safety
+      preview.showModal();
       setTimeout(()=>document.getElementById('closePreview').focus(), 100);
     }
 
@@ -370,13 +506,16 @@
       const btn = e.target.closest('button[data-preview]');
       if(btn) openPreview(btn.dataset.preview);
     });
-    document.getElementById('closePreview').addEventListener('click', ()=>{
-      iframe.src = 'about:blank';
-      preview.close();
-    });
 
-    // close on ESC
-    preview.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ iframe.src='about:blank'; preview.close(); } });
+    document.getElementById('closePreview').addEventListener('click', ()=>{
+      preview.close();
+    }, { once:false });
+
+    // Close on ESC
+    preview.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ preview.close(); } });
+
+    // Clear iframe when dialog closes (native support only)
+    preview.addEventListener('close', ()=>{ iframe.src='about:blank'; });
 
     // ---- Theme toggle (cosmetic) ----
     const year = document.getElementById('year'); year.textContent = new Date().getFullYear();
